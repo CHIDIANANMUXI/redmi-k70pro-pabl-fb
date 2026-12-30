@@ -1,0 +1,16 @@
+# Build outputs and local firmware dumps
+/output/
+/extracted/
+/extracted_*/
+*.img
+*.elf
+*.efi
+*.log
+__pycache__/
+*.pyc
+
+# Guide binaries are not part of the source repository
+guide/firmware/*
+!guide/firmware/README.md
+guide/restore/*
+!guide/restore/README.md
