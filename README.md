@@ -6,6 +6,11 @@
 
 > 当前状态：SM8650 平台接入、7 个 Post-ABL DXE 补丁定位、EDK2 干净构建与 `verify_rebuilt_images.py --device-spec sm8650/xiaomi-manet` 全量校验均已完成（`ALL VERIFICATION CHECKS PASSED.`）。尚未在真机上完成 `fastboot boot` / 刷入测试；真机首次请按 [guide/README.md](guide/README.md) 先做非破坏性测试。
 
+## 成品下载
+
+- [K70Pro-PABL-FB-guide.zip（v1.0.0，34.3 MB）](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/download/v1.0.0/K70Pro-PABL-FB-guide.zip)
+- [GitHub Release v1.0.0 说明](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/tag/v1.0.0)
+
 ## 本仓库包含
 
 - `config/devices/sm8650/xiaomi-manet.json`：Redmi K70 Pro 声明式设备档案（基线哈希、7 个驱动补丁、内存映射断言等）。
