@@ -1,0 +1,282 @@
+{
+ "soc": "sm8650",
+ "silicon": "Sm8650",
+ "device": "xiaomi-manet",
+ "product_tag": "MANET",
+ "aliases": [
+  "manet",
+  "23117RK66C",
+  "Redmi K70 Pro",
+  "xiaomi-manet"
+ ],
+ "package": "LanaiPkg",
+ "platform_build_script": "Platforms/LanaiPkg/PlatformBuildNoSb.py",
+ "fd_filename": "SM8650_EFI.fd",
+ "silicon_seed_from": "git_checkout",
+ "extra_submodules": [],
+ "bootshim": {
+  "mode": "default",
+  "uefi_base": "0xFF400000",
+  "uefi_size": "0x00400000",
+  "custom_src": null
+ },
+ "bootimg": {
+  "header_version": 4,
+  "pagesize": 4096,
+  "os_version": "13.0.0",
+  "os_patch_level": "2023-04-01",
+  "payload_mode": "postbuild_bootpayload",
+  "append_dtb": null,
+  "output_image_name": "uefi_manet_nosb_v4.img",
+  "intermediate_fd_name": "SM8650_EFI_MANET_NOSB.fd",
+  "intermediate_dtb": {
+   "src": "Platforms/LanaiPkg/Device/xiaomi-manet/DeviceTreeBlob/Android/android-manet.dtb",
+   "dst": "manet_sm8650.dtb"
+  }
+ },
+ "oem_profile": {
+  "library": "xiaomi",
+  "has_oemowninfo": false,
+  "has_rpmb_region": false,
+  "has_boardid_dxe": false,
+  "has_bl_unlock_sn": false,
+  "wifi_only_no_imei": false,
+  "has_xiaomi_miproduct_noavb_patch": true,
+  "supports_no_avb": true,
+  "fastboot_hotkey": "vol_up_down",
+  "boot_hw_wdog_guard": true
+ },
+ "firmware_extract": {
+  "baseline_version": "OS4.0.3.0.XNMCNXM",
+  "uefi_elf_sha256": "3fb561afe98be25a2a4a46019261dfbc54a3646cbaed8c7d980f5f554df5f901",
+  "vendor_boot_sha256": "79b42cf5e9fbf9352b30550fb7b7419cc0f32f0f0f1b9fb18a2b8e41dae405d1",
+  "android_dtb_model": "Qualcomm Technologies, Inc. Pineapple v2 SoC",
+  "android_dtb_sha256": "0081ca8efacbdb49c29a4d79f5d2fd096019635b969c0d6fb129701c782a715e",
+  "expected_raw_files_count": 72,
+  "dxe_guids": {
+   "QcomPkg/Drivers/EnvDxe/EnvDxe.inf": "90a49afd-422f-08ae-9611-e788d3804845",
+   "QcomPkg/Drivers/ParserDxe/ParserDxe.inf": "4a568b8a-4d9d-4984-9c75-cee33698e451",
+   "QcomPkg/Drivers/SerialPortDxe/SerialPortDxe.inf": "84cc57f6-38be-4acf-9752-73d1e23f793f",
+   "QcomPkg/Drivers/VerifiedBootDxe/VerifiedBootDxe.inf": "fd975fb5-92c3-40b3-b05c-9c434326ab64",
+   "QcomPkg/Drivers/PsStateDxe/PsStateDxe.inf": "92bdcb29-d427-400e-847d-37345fc1d5f0",
+   "QcomPkg/Drivers/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter.inf": "37795ba0-e1cf-4ed5-bd8b-16df6bcb1e1a",
+   "QcomPkg/Drivers/ResetRuntimeDxe/ResetRuntimeDxe.inf": "3ae17db7-3cc5-4b89-9304-9549211057ef",
+   "QcomPkg/Drivers/ChipInfoDxe/ChipInfoDxe.inf": "10e193df-9966-44e7-b17c-59dd831e20fc",
+   "QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf": "42031f68-1f0b-429b-93f1-0eb0cf89ddbf",
+   "QcomPkg/Drivers/SPMIDxe/SPMIDxe.inf": "2a7b4bef-80cd-49e1-b473-374ba4d673fc",
+   "QcomPkg/Drivers/PlatformInfoDxe/PlatformInfoDxe.inf": "b105211b-bbbd-4add-a3b0-d1cf4a52154c",
+   "QcomPkg/Drivers/DALSYSDxe/DALSYSDxe.inf": "8e9bd160-b184-11df-94e2-0800200c9a66",
+   "QcomPkg/Drivers/HALIOMMUDxe/HALIOMMUDxe.inf": "9a00771f-36d4-4dd5-8916-c48ed9b16b86",
+   "QcomPkg/Drivers/HWIODxe/HWIODxe.inf": "af9763a2-033b-4109-8e17-56a98d380c92",
+   "QcomPkg/Drivers/I2CDxe/I2CDxe.inf": "04de8591-d2b3-4077-bbbe-b12070094eb6",
+   "QcomPkg/Drivers/TLMMDxe/TLMMDxe.inf": "8681cc5a-0df6-441e-b4b8-e915c538f067",
+   "QcomPkg/Drivers/CmdDbDxe/CmdDbDxe.inf": "aba01ff8-2ccb-4e12-8b2e-cd3f4a742993",
+   "QcomPkg/Drivers/PwrUtilsDxe/PwrUtilsDxe.inf": "0401b830-bff9-44a2-a5f6-95734a33c017",
+   "QcomPkg/Drivers/RpmhDxe/RpmhDxe.inf": "cb29f4d1-7f37-4692-a416-93e82e219766",
+   "QcomPkg/Drivers/NpaDxe/NpaDxe.inf": "cb29f4d1-7f37-4692-a416-93e82e219711",
+   "QcomPkg/Drivers/ULogDxe/ULogDxe.inf": "e43128a8-8692-42b6-8afa-676158578d18",
+   "QcomPkg/Drivers/VcsDxe/VcsDxe.inf": "8bd3b475-401a-4b0b-9315-edee61a1eae5",
+   "QcomPkg/Drivers/ICBDxe/ICBDxe.inf": "5824f9de-17d2-4b1f-a5fe-5eb77fa53093",
+   "QcomPkg/Drivers/SmemDxe/SmemDxe.inf": "f541d663-4a48-40aa-aabf-ff158ccae34c",
+   "QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.inf": "5bd181db-0487-4f1a-ae73-820e165611b3",
+   "QcomPkg/Drivers/RmVmDxe/RmVmDxe.inf": "1d9cc582-7a90-4109-835b-0cb05b6762e1",
+   "QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf": "5d787b6c-6254-43f5-a7a8-cb25329cf97e",
+   "QcomPkg/Drivers/Smp2pDxe/Smp2pDxe.inf": "23f4e10e-3050-4073-b94c-b80d7ebc959e",
+   "QcomPkg/Drivers/RscDxe/RscDxe.inf": "ea888df7-d431-44af-844c-7b29390f2758",
+   "QcomPkg/Drivers/UFSDxe/UFSDxe.inf": "0d35cd8e-97ea-4f9a-96af-0f0d89f76567",
+   "QcomPkg/Drivers/UsbConfigDxe/UsbConfigDxe.inf": "cd823a4d-7dec-4531-ae5d-4134fa4127b8",
+   "QcomPkg/Drivers/ClockDxe/ClockDxe.inf": "4db5dea6-5302-4d1a-8a82-677a683b0d29",
+   "QcomPkg/Drivers/PmicDxe/PmicDxe.inf": "5776232e-082d-4b75-9a0e-fe1d13f7a5d9",
+   "QcomPkg/Drivers/QcomWDogDxe/QcomWDogDxe.inf": "040e1e61-0afb-411b-9ec9-00f3fc59cc13",
+   "QcomPkg/Drivers/TzDxe/ScmDxeCompat.inf": "4b4973ee-401b-4f36-a6a9-533dfccdfc33",
+   "QcomPkg/Drivers/TzDxe/TzDxeLA.inf": "cf6dfc66-14ab-4e13-84db-9c02912d1404",
+   "QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf": "41ebb6a6-2c19-4c02-841d-848ce004a282",
+   "QcomPkg/Drivers/RNGDxe/RngDxe.inf": "b0d3689e-11f8-43c6-8ece-023a29cec35b",
+   "QcomPkg/Drivers/SimpleTextInOutSerialDxe/SimpleTextInOutSerial.inf": "857a8741-0eec-43bd-9482-27d14ed47d72",
+   "QcomPkg/Drivers/SPIDxe/SPIDxe.inf": "7a32bd23-f735-4f57-aa1a-447d2fe3be0d",
+   "QcomPkg/Drivers/SdccDxe/SdccDxe.inf": "f10f76db-42c1-533f-34a8-69be24653110",
+   "QcomPkg/Drivers/PmicGlinkDxe/PmicGlinkDxe.inf": "6d4a9cf7-cc0c-42b0-aa89-f6a6a8d99273",
+   "QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf": "11faed4c-b21f-4d88-8e48-c4c28a1e50df",
+   "QcomPkg/Drivers/TsensDxe/TsensDxe.inf": "f09ad92e-485c-9cdb-3e05-3385c38f94cc",
+   "QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf": "7db0793a-4402-4be1-906e-d0fabad2707e",
+   "QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf": "94f8a6a7-dc34-4101-88c1-99179cceae83",
+   "QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf": "beb12bee-f6e1-11e1-9fb8-6c626de4aeb1",
+   "QcomPkg/Drivers/XhciDxe/XhciDxe.inf": "b7f50e91-a759-412c-ade4-dcd03e7f7c28",
+   "QcomPkg/Drivers/UsbBusDxe/UsbBusDxe.inf": "240612b7-a063-11d4-9a3a-0090273fc14d",
+   "QcomPkg/Drivers/UsbMassStorageDxe/UsbMassStorageDxe.inf": "9fb4b4a7-42c0-4bcd-8540-9bcc6711f83e",
+   "QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf": "5af77f10-90df-4e7e-8325-a17ec09d5443",
+   "QcomPkg/Drivers/UsbDeviceDxe/UsbDeviceDxe.inf": "3299a266-15f0-4346-8318-716336736d3e",
+   "QcomPkg/Drivers/UsbInitDxe/UsbInitDxe.inf": "0a134f0e-075e-40b3-9c63-3b3906804663",
+   "QcomPkg/Drivers/UCDxe/UCDxe.inf": "5f0937cd-73f9-445e-b320-bb6fd5d3cbde",
+   "QcomPkg/Drivers/PILDxe/PILDxe.inf": "1d317734-4083-47c6-83ea-e3a42f2a6bff",
+   "QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf": "8cf9c920-d5e6-4dac-bef9-6e6a4eec7add",
+   "QcomPkg/Drivers/FvUtilsDxe/FvUtilsDxe.inf": "16ae0290-fd71-4e89-8fe1-39a838cb538d",
+   "QcomPkg/Drivers/ASN1X509Dxe/ASN1X509Dxe.inf": "c2f9a4f5-f7b4-43e7-ba99-5ea804cc103a",
+   "QcomPkg/Drivers/SecRSADxe/SecRSADxe.inf": "32c71e68-83a8-46ed-aed1-094e71b12057",
+   "QcomPkg/Drivers/HSUartDxe/HSUartDxe.inf": "8c102bba-15a9-4c40-8599-6d0f5689da5b",
+   "QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf": "4bce7f36-428e-4393-99e3-7e0844404dba",
+   "QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf": "2e3042f3-2bb9-463f-8866-56d75b7c4ab0"
+  },
+  "patched_dxe_sha256": {
+   "UFSDxe": "3b63e65533ff8bfeca3e4c3b47de0174d788fee70b1077e2e51fac4021350872",
+   "UsbConfigDxe": "3a56a600921f05fa9b30dc9cd410f02b57643c159b06239bda00483809a77a23",
+   "ClockDxe": "e6a924e8d294548b7e70ff83e2216e40262710af2a5e5816b546c8989b1e9994",
+   "QcomWDogDxe": "a46318a52aa819d6711c4d418a6886effb8843b91aa2dc1788a6808604d664a3",
+   "SPMIDxe": "92d56a018f295fb78e75aee272b27ea1e70466996c8d92194a9d088a95377562",
+   "PmicDxe": "29d990b2924bdf8079da2dbcc29cc70927e3958ecfb26433f8d7b29ee969786f",
+   "QcomChargerDxe": "9e4e189623d093207eb2100fe366d74e20f92187e67d2a8253bd0e7baf68fb40"
+  }
+ },
+ "verify": {
+  "expected_resolution": [
+   1440,
+   3200
+  ],
+  "smbios_tokens": [
+   "Xiaomi",
+   "Redmi K70 Pro",
+   "manet"
+  ],
+  "abl_product": "manet",
+  "banner_model": "Redmi K70 Pro",
+  "local_extracted_dir": null,
+  "omitted_dxe_guids": [
+   "7942a7eb-b7d5-4e2e-b908-831e4de55b58",
+   "3cf7f36e-5a97-496a-bb4b-d4f9937fa311"
+  ],
+  "required_dxe_guids": {},
+  "required_raw_files": [
+   "Panel_N11u_42_02_0a_amoled_dsc_cmd.xml",
+   "sprconfig_n11u_42_02_0a_dsc_cmd.xml"
+  ],
+  "apriori_order": [],
+  "dxe_binary_patches": {
+   "UFSDxe": [
+    [
+     "0x0B008",
+     "210080d2db060094"
+    ],
+    [
+     "0x12164",
+     "e00313aa0100805259fcff9703000014"
+    ],
+    [
+     "0x1A4B0",
+     "00008052c0035fd6"
+    ]
+   ],
+   "UsbConfigDxe": [
+    [
+     "0x041E8",
+     "96000014"
+    ],
+    [
+     "0x0561C",
+     "0d000014"
+    ]
+   ],
+   "ClockDxe": [
+    [
+     "0xA6F4",
+     "000080d2c0035fd6"
+    ]
+   ],
+   "QcomWDogDxe": [
+    [
+     "0x022A4",
+     "00008052c0035fd6"
+    ]
+   ],
+   "SPMIDxe": [
+    [
+     "0x0154C",
+     "00008052c0035fd6"
+    ],
+    [
+     "0x02E58",
+     "00008052c0035fd6"
+    ]
+   ],
+   "PmicDxe": [
+    [
+     "0x143EC",
+     "00008052c0035fd6"
+    ],
+    [
+     "0x1DAB4",
+     "00008052c0035fd6"
+    ]
+   ],
+   "QcomChargerDxe": [
+    [
+     "0x08684",
+     "68008052080000b9e0031faac0035fd6"
+    ],
+    [
+     "0x0E454",
+     "086a9852080000b9e0031faac0035fd6"
+    ],
+    [
+     "0x0EBC0",
+     "e0031faa"
+    ],
+    [
+     "0x0EBC8",
+     "22038052"
+    ]
+   ]
+  },
+  "memory_map_checks": [
+   {
+    "name": "UEFI FD",
+    "addr": "0xFF400000",
+    "length": "0x00400000"
+   },
+   {
+    "name": "FD Reserved I",
+    "addr": "0xA7000000",
+    "length": "0x00400000"
+   },
+   {
+    "name": "DXE Heap",
+    "addr": "0xB8000000",
+    "length": "0x1BA00000"
+   },
+   {
+    "name": "Kernel Log",
+    "addr": "0xF9000000",
+    "length": "0x00200000"
+   },
+   {
+    "name": "Display Reserved",
+    "addr": "0xFC400000",
+    "length": "0x02B00000"
+   },
+   {
+    "name": "HWFence Shmem",
+    "addr": "0xFF100000",
+    "length": "0x002DD000"
+   },
+   {
+    "name": "UEFI Stack",
+    "addr": "0xA760D000",
+    "length": "0x00040000"
+   },
+   {
+    "name": "Display Demura",
+    "addr": "0xA3600000",
+    "length": "0x02B00000"
+   }
+  ],
+  "sec_finder_token": "PakalaSecFinder",
+  "dload_cookie_addr": "0x01FD9000",
+  "check_bds_linuxloader_only": true,
+  "check_sec_finder_unit": false,
+  "check_gpt4_templates": false,
+  "top_safe_area_px": 120
+ },
+ "release": {
+  "include_gpt_tool": false,
+  "generate_update_json": true
+ }
+}

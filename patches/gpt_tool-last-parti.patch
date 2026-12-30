@@ -1,0 +1,25 @@
+diff --git a/scripts/gpt_tool.py b/scripts/gpt_tool.py
+index c41bef7..6920b8a 100644
+--- a/scripts/gpt_tool.py
++++ b/scripts/gpt_tool.py
+@@ -762,6 +762,20 @@ def verify_gpt(
+             )
+             continue
+ 
++        # Some Xiaomi/Qualcomm LUN4 GPTs carry the factory 'last_parti' placeholder as a
++        # zero-length entry at a non-end LBA (e.g. inside xbl_sc_logs).  The stock bootloader
++        # accepts it; treat it as a benign placeholder instead of a hard overlap error.
++        if (
++            e.name == "last_parti"
++            and e.type_guid == b"\x00" * 16
++            and e.first_lba == e.last_lba + 1
++        ):
++            warnings.append(
++                f"Entry {e.index} ('last_parti') is a zero-length factory placeholder "
++                f"(LBA {e.first_lba}..{e.last_lba}); ignoring overlap."
++            )
++            continue
++
+         if e.first_lba > e.last_lba:
+             errors.append(f"Entry {e.index} ('{e.name}') has first_lba={e.first_lba} > last_lba={e.last_lba}.")
+         if e.first_lba < gpt.first_usable_lba or e.last_lba > gpt.last_usable_lba:
