@@ -1,13 +1,13 @@
 # Redmi K70 Pro（manet / 23117RK66C）PABL-FB 离线引导包
 
-适用于国行 Redmi K70 Pro、SM8650、A 槽。PABL-FB 基于上游 v3.1.0，使用 K80 同源 `LanaiPkg`/`Silicon/QC/Sm8650` 平台适配，7 个 DXE 补丁均已应用到本机原厂驱动。
+适用于国行 Redmi K70 Pro、SM8650、A 槽。PABL-FB 基于上游 v3.1.0，使用 K80 同源 `LanaiPkg`/`Silicon/QC/Sm8650` 平台适配，7 个 DXE 补丁均已应用；本次已修复 UEFI FD 链接基址（`Lanai.fdf` 0xA7000000 -> 0xFF400000）导致的 PABL-FB 黑屏问题，并按 OS3.0.307 固件基线重建。
 
 ## 文件与校验
 
 ```text
 firmware/
-  uefi_manet_nosb_v4.img              cd93dcb3f06878a1b715e3614b1221069bb20b53c6d65b8d9d962f9ba4a792aa
-  K70Pro_PABL-FB_lossless_boot.img    e06b6b75f93e91cac535491d96ef8efcc845c8c30e383a82a11f3daaa0d5e7f4
+  uefi_manet_nosb_v4.img              806ec91a98a58e6456297ff07a349867c59cb18b2af3a5779ae0a6664ed4ed26
+  K70Pro_PABL-FB_lossless_boot.img    3fd9c9742ea44009283b61cfc4494dc95fe4ba0954deaf3651db27f8a68310a9
   abl_OS3.0.9.0.WNMCNXM.img           620a51cb8f035a0aec0ae2cc8136b90f56702e0a89375e19365851f4ce9e6e5a
   Fastboot_GPT_both4_A.bin            33300a94365733dba0570d111a9c95d70c18e542b0d8eca95c0de102bd403a12
 restore/
@@ -25,6 +25,13 @@ scripts/
 - `abl_OS3.0.9.0.WNMCNXM.img`：带 `LoadImageAndAuthVB1`/`LoadImageNoAuth` 的旧版官方 ABL，用于打开 NO_AVB。
 - `Fastboot_GPT_both4_A.bin`：NO_AVB GPT4（A 槽，`vbmeta_a -> xbmeta_a`，`xbmeta_a` 使用 inactive TypeGUID，已通过 fastboot-both 校验）。
 - `restore/`：本机当前 A 槽 GPT4、boot、ABL 及原始 GPT 转储，用于还原。
+
+## 本次修复（v1.0.2）
+
+- 黑屏原因：`Lanai.fdf` 的 `FD BaseAddress` 仍为 0xA7000000，与 BootShim/UEFI FD 实际加载地址 0xFF400000 及内存映射不一致，导致 PrePi 用错误地址构建 FV HOB、DXE 无法启动。已改为 0xFF400000 并验证 `PcdFdBaseAddress/PcdFvBaseAddress = 0xFF400000`、`ALL VERIFICATION CHECKS PASSED.`。
+- 旧 ABL 继续使用此前已验证带 `LoadImageAndAuthVB1` / `LoadImageNoAuth` 的 `abl_OS3.0.9.0.WNMCNXM.img`（SHA-256 `620a51cb8f035a0aec0ae2cc8136b90f56702e0a89375e19365851f4ce9e6e5a`），未更换。
+- 固件基线更新为 OS3.0.307.0.WNMCNXM：`uefi.elf` `57baa4fb...`、`vendor_boot` `5cb0f9ed...`、Android DTB `b41af668...`；7 个 DXE 补丁字节级不变。
+- 新的 PABL 前段与单文件尾随引导哈希见上；`restore/` 仍为本机当前 A 槽转储（boot/abl/GPT 未变）。
 
 ## 安全红线
 
