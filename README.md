@@ -2,7 +2,7 @@
 
 面向国行 Redmi K70 Pro（`manet` / `23117RK66C`）的 [PABL-FB](https://github.com/WASDDestroy/post-abl-fastboot) 设备适配源码与离线引导脚本。设备为骁龙 8 Gen 3（SM8650 / `LanaiPkg`）。
 
-固件基线：HyperOS 4 `OS4.0.3.0.XNMCNXM`。测试机当前 Android 为移植系统，boot / abl / GPT 等以本机实际转储为准。
+固件基线：HyperOS `OS3.0.307.0.WNMCNXM`（重新适配；旧版 4.0.3 基线曾因 FD 基址不一致在真机 `fastboot boot` 时黑屏）。测试机当前 Android 为移植系统，boot / abl / GPT 等以本机实际转储为准。
 
 > 当前状态：SM8650 平台接入、7 个 Post-ABL DXE 补丁定位、EDK2 干净构建与 `verify_rebuilt_images.py --device-spec sm8650/xiaomi-manet` 全量校验均已完成（`ALL VERIFICATION CHECKS PASSED.`）。尚未在真机上完成 `fastboot boot` / 刷入测试；真机首次请按 [guide/README.md](guide/README.md) 先做非破坏性测试。
 
@@ -29,7 +29,7 @@
 - 机型：Redmi K70 Pro（`manet` / `23117RK66C`），SM8650（Pineapple v2）/ `LanaiPkg`；Android DTB：`Qualcomm Technologies, Inc. Pineapple v2 SoC`。
 - 显示：1440×3200 CMD-Mode OLED（`Panel_N11u_42_02_0a_amoled_dsc_cmd.xml` / `sprconfig_n11u_42_02_0a_dsc_cmd.xml`），控制台 180×168，顶部安全区 120px。
 - SMBIOS：`Xiaomi` / `Redmi K70 Pro` / `23117RK66C` / `manet`。
-- 内存布局：保留原厂 `0xA7000000` 的 UEFI 区域作为 `FD Reserved I`（供 SEC 阶段 `SecProtocolFinderLib` 扫描原厂 `XBLCore.te`）；PABL-FB 新 UEFI 放在 `0xFF400000 / 0x00400000`，避开本机 DTB 中 `hwfence-shmem` 的 `0xFF100000..0xFF3DD000`；`Kernel Log = 0xF9000000 / 0x00200000`；`DXE Heap = 0xB8000000 / 0x1BA00000`。
+- 内存布局：保留原厂 `0xA7000000` 的 UEFI 区域作为 `FD Reserved I`（供 SEC 阶段 `SecProtocolFinderLib` 扫描原厂 `XBLCore.te`）；PABL-FB 新 UEFI 放在 `0xFF400000 / 0x00400000`，避开本机 DTB 中 `hwfence-shmem` 的 `0xFF100000..0xFF3DD000`；`Kernel Log = 0xF9000000 / 0x00200000`；`DXE Heap = 0xB8000000 / 0x1BA00000`。`Lanai.fdf` 的 `PcdFdBaseAddress` / `PcdFvBaseAddress` 必须与 `bootshim.uefi_base`（`0xFF400000`）一致，否则 PrePi 用错误地址建 FV HOB 会导致 PABL-FB 黑屏。
 - 配置映射：`SharedIMEMBaseAddr = 0x146AA000`、`PilSubsysDbgCookieAddr = 0x146AA6DC`、`EarlyInitCoreCnt = 1`、`DloadCookieAddr = 0x01FD9000` 等。
 - 没有 EXFG 外置电量计：使用 PMIC 原生电量计路径，`QcomChargerDxeLA` 固定 25 °C、默认电池 ID 50000 Ω，并让 `ProjectInfo` 返回项目代号 3（`PlatformN11U`）。
 - 7 个驱动补丁：`ClockDxe`、`SPMIDxe`、`QcomWDogDxe`、`UFSDxe`、`UsbConfigDxe`、`PmicDxe`、`QcomChargerDxe`（`QcomChargerDxeLA.efi`）；偏移与字节见 `docs/adaptation.md`。
@@ -113,8 +113,8 @@ fastboot oem boot-android
 以下哈希来自本仓库作者的构建，二进制不随源码仓库分发：
 
 ```text
-uefi_manet_nosb_v4.img               cd93dcb3f06878a1b715e3614b1221069bb20b53c6d65b8d9d962f9ba4a792aa
-K70Pro_PABL-FB_lossless_boot.img     e06b6b75f93e91cac535491d96ef8efcc845c8c30e383a82a11f3daaa0d5e7f4
+uefi_manet_nosb_v4.img               806ec91a98a58e6456297ff07a349867c59cb18b2af3a5779ae0a6664ed4ed26
+K70Pro_PABL-FB_lossless_boot.img     3fd9c9742ea44009283b61cfc4494dc95fe4ba0954deaf3651db27f8a68310a9
 abl_OS3.0.9.0.WNMCNXM.img            620a51cb8f035a0aec0ae2cc8136b90f56702e0a89375e19365851f4ce9e6e5a
 Fastboot_GPT_both4_A.bin             33300a94365733dba0570d111a9c95d70c18e542b0d8eca95c0de102bd403a12
 Fastboot_GPT_both4_stock_A.bin       26ad81eb4bdf1e9399ba80d6c57ce206a1e66f38d85b40cc19322bd64089f6b6
