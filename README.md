@@ -8,8 +8,8 @@
 
 ## 成品下载
 
-- [K70Pro-PABL-FB-guide.zip（v1.0.0，34.3 MB）](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/download/v1.0.0/K70Pro-PABL-FB-guide.zip)
-- [GitHub Release v1.0.0 说明](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/tag/v1.0.0)
+- [K70Pro-PABL-FB-guide.zip（v1.0.1，34.3 MB）](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/download/v1.0.1/K70Pro-PABL-FB-guide.zip)
+- [GitHub Release v1.0.1 说明](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/tag/v1.0.1)
 
 ## 本仓库包含
 
@@ -93,10 +93,7 @@ clang -O2 -I android_ota/src \
 
 1. Windows 10/11 解压自制引导包，把 Google `platform-tools` 解压到 `platform-tools\`，或把 `adb`/`fastboot` 加入 PATH。
 2. 手机已解锁 Bootloader、已 Root（KernelSU 授予 Shell Root，仅备份需要）、开启 USB 调试。
-3. 双击 `一键伪回锁.bat`：
-   - `[2]` 先做 ADB Root 只读备份，确认生成 `backup_manet\boot_a.img` 与 `abl_a.img`。
-   - `[1]` 做 `fastboot boot` 非破坏性测试。
-   - `[3]` 输入 `MANET` 正式写入：旧 ABL → 单文件引导镜像 → NO_AVB GPT4。
+3. 双击 `一键伪回锁.bat`（一键式）：自动检查/生成 `backup_manet\boot_a.img` 与 `abl_a.img` 备份，进入 Fastboot 检查设备，输入 `MANET` 确认后刷入旧 ABL、单文件引导镜像和 NO_AVB GPT4。只做非破坏性测试时运行 `一键伪回锁.bat --test-only`。
 4. 首次进入 PABL-FB 同意协议后，把 `Primary Boot OS` 设为 `Android (Trailing Boot)`，再启动。
 5. 若默认 GREEN 无法解密 `/data`，不要清数据，在 PABL Fastboot 尝试：
 
@@ -106,6 +103,8 @@ fastboot oem boot-android
 ```
 
 6. 还原：双击 `一键还原原厂.bat`，输入 `RESTORE`。
+
+伪回锁完成后不需要执行 `fastboot oem lock`，也不要求还原原厂；Bootloader 保持 unlocked，锁状态显示由 PABL-FB 处理。只有恢复原厂时才运行 `一键还原原厂.bat`。
 
 仅支持 Redmi K70 Pro（manet）国行 A 槽。**不要执行** `fastboot -w`、清 `userdata`/`metadata`、`fastboot --set-active`，恢复原厂并确认能开机前不要回锁 Bootloader。PABL-FB 阶段电池温度保护不完整，不要在高温、低温或无人看管时长时间停留充电。脚本会要求 `unlocked=yes`、`current-slot=a`、`product` 为 `manet`/`23117RK66C`、`anti=1`；任一条件不满足会中止。
 
