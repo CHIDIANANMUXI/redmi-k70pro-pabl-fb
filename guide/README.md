@@ -1,8 +1,5 @@
 # Redmi K70 Pro（manet / 23117RK66C）PABL-FB 离线引导包
 
-> 本仓库只包含源码与脚本，不包含 `firmware/` 和 `restore/` 下的闭源固件与构建产物。下面的文件清单与哈希对应作者已验证的成品引导包；请按仓库根目录 README 自行构建/从本机转储生成，或从成品包获取。
-
-
 适用于国行 Redmi K70 Pro、SM8650、A 槽。PABL-FB 基于上游 v3.1.0，使用 K80 同源 `LanaiPkg`/`Silicon/QC/Sm8650` 平台适配，7 个 DXE 补丁均已应用到本机原厂驱动。
 
 ## 文件与校验
@@ -38,14 +35,17 @@ scripts/
 5. PABL-FB 阶段软件温控不完整，不要在高温、低温或无人看管时长时间停留充电。
 6. 本包使用本机当前 boot 作为尾随内核（不是官方 OS4.0.3.0.XNMCNXM 的 boot.img）；如果之后更换 ROM/内核，需要重新打包或重建。
 
+> 伪回锁完成后**不需要**再执行 `fastboot oem lock`，也不要求还原原厂；Bootloader 保持 unlocked，系统里的锁状态显示由 PABL-FB 处理。只有想恢复原厂时才运行 `一键还原原厂.bat`。
+
 ## 使用步骤
 
 1. 解压整个目录到 PC 普通文件夹；把 Google `platform-tools` 放入 `platform-tools\`，或把 `adb`/`fastboot` 加入 PATH。
 2. 手机开机、已解锁 Bootloader、电量 > 50%，开启 USB 调试，并在 KernelSU 中给 Shell Root（仅备份需要）。
-3. 双击 `一键伪回锁.bat`：
-   - 选 `[2]` 备份当前 A 槽分区到 `backup_manet\`（至少需要 `boot_a.img`、`abl_a.img`）。
-   - 选 `[1]` 执行 `fastboot boot firmware\uefi_manet_nosb_v4.img`，确认出现 PABL-FB 菜单、显示正常、音量键与 USB Fastboot 可用。
-   - 选 `[3]`，输入 `MANET` 确认，脚本依次刷入旧 ABL、单文件尾随引导、NO_AVB GPT4，然后重启。
+3. 双击 `一键伪回锁.bat`（一键式，不需要菜单选择）：
+   - 自动检查 `backup_manet\boot_a.img` 与 `abl_a.img`；缺失时自动通过 ADB Root 执行 `scripts/backup_manet.sh` 并拉回备份。
+   - 自动重启到原厂 Fastboot，检查 `current-slot=a`、`product=manet/23117RK66C`、`unlocked=yes`、`anti=1`。
+   - 输入 `MANET` 确认后自动依次刷入旧 ABL、单文件尾随引导、NO_AVB GPT4，并重启。
+   - 想先只做非破坏性测试时，运行 `一键伪回锁.bat --test-only`，只执行 `fastboot boot`，不写任何分区。
 4. 首次进入 PABL-FB：
    - 等待 10 秒并同意非商业协议；
    - 进入 `PABL Settings`，把 `Primary Boot OS` 设为 `Android (Trailing Boot)`；
