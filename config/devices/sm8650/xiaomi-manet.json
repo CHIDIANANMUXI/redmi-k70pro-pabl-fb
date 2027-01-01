@@ -47,11 +47,11 @@
   "boot_hw_wdog_guard": true
  },
  "firmware_extract": {
-  "baseline_version": "OS4.0.3.0.XNMCNXM",
-  "uefi_elf_sha256": "3fb561afe98be25a2a4a46019261dfbc54a3646cbaed8c7d980f5f554df5f901",
-  "vendor_boot_sha256": "79b42cf5e9fbf9352b30550fb7b7419cc0f32f0f0f1b9fb18a2b8e41dae405d1",
+  "baseline_version": "OS3.0.307.0.WNMCNXM",
+  "uefi_elf_sha256": "57baa4fb59a46c50d0228a8932be062859d03a3c1228130cc55e5fadd6c19155",
+  "vendor_boot_sha256": "5cb0f9ed83c784e02942fabb657910d9b50409224bcb13aeea8ad532ab2e1084",
   "android_dtb_model": "Qualcomm Technologies, Inc. Pineapple v2 SoC",
-  "android_dtb_sha256": "0081ca8efacbdb49c29a4d79f5d2fd096019635b969c0d6fb129701c782a715e",
+  "android_dtb_sha256": "b41af668d3a4b8e7ee489492e6d8a2b78afe80a95a3952f97d46e82082de1146",
   "expected_raw_files_count": 72,
   "dxe_guids": {
    "QcomPkg/Drivers/EnvDxe/EnvDxe.inf": "90a49afd-422f-08ae-9611-e788d3804845",
