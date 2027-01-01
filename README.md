@@ -8,8 +8,8 @@
 
 ## 成品下载
 
-- [K70Pro-PABL-FB-guide.zip（v1.0.1，34.3 MB）](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/download/v1.0.1/K70Pro-PABL-FB-guide.zip)
-- [GitHub Release v1.0.1 说明](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/tag/v1.0.1)
+- [K70Pro-PABL-FB-guide.zip（v1.0.2，34.3 MB）](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/download/v1.0.2/K70Pro-PABL-FB-guide.zip)
+- [GitHub Release v1.0.2 说明](https://github.com/CHIDIANANMUXI/redmi-k70pro-pabl-fb/releases/tag/v1.0.2)
 
 ## 本仓库包含
 
